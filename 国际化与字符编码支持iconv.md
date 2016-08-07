@@ -14,7 +14,13 @@ if ($handle = opendir('../zdh')) {
     closedir($handle);
 }
 ```
-+ []() — 
-+ []() — 
-+ []() — 
+
+```php
+在PHP使用UTF-8字符编码，php.ini文件中设置最简单
+default_charset = "UTF-8";
+```
+
++ [mb_strlen](http://php.net/manual/zh/function.mb-strlen.php) — 
++ [mb_detect_encoding](http://php.net/manual/zh/function.mb-detect-encoding.php) — 
++ [mb_convert_encoding](http://php.net/manual/zh/function.mb-convert-encoding.php) — 
 + []() — 
