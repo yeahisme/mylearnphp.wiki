@@ -17,3 +17,13 @@ function foo()
 
 foo(1, 2, 3);
 ```
+
+#### [is_callable](http://php.net/manual/zh/function.is-callable.php)
+is_callable — 检测参数是否为合法的可调用结构
+
+#### [call_user_func](http://php.net/manual/zh/function.call-user-func.php)
+call_user_func — 把第一个参数作为回调函数调用
+
+#### [call_user_func_array](http://php.net/manual/zh/function.call-user-func-array.php)
+call_user_func_array — 调用回调函数，并把一个数组参数作为回调函数的参数
+
