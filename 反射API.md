@@ -1,5 +1,12 @@
 [ReflectionClass](http://php.net/manual/zh/class.reflectionclass.php)  
-ReflectionClass 类报告了一个类的有关信息。
+ReflectionClass 类报告了一个类的有关信息。  
+
+[ReflectionMethod](http://php.net/manual/zh/class.reflectionmethod.php)  
+ReflectionMethod 类报告了一个方法的有关信息。
+
+[ReflectionParameter](http://php.net/manual/zh/class.reflectionparameter.php)  
+ReflectionParameter 取回了函数或方法参数的相关信息。
+
 
 ```php
 class A{}
