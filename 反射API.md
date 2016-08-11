@@ -1,3 +1,6 @@
+[ReflectionClass](http://php.net/manual/zh/class.reflectionclass.php)  
+ReflectionClass 类报告了一个类的有关信息。
+
 ```php
 class A{}
 class Myclass extends A{
@@ -53,4 +56,55 @@ Class [ <user> class Myclass extends A ] {
   }
 }
 
+```
+
+```php
+//检查类
+class Myclass{
+    const BRAND = "Nokia";
+    public $var1; // 此变量没有默认值……
+    protected $var2 = "xyz";
+    private $var3 = 100;
+    static public $var4; // PHP 5
+
+    static function sayHello(){
+        return "Hello world";
+    }
+
+    function myclass() {
+        // change some properties
+        $this->var1 = "foo";
+        $this->var2 = "bar";
+        return true;
+    }
+}
+
+function classData( ReflectionClass $class ){
+    $detail = "";
+    $name = $class->getName();
+    if( $class->isUserDefined() ){
+        $detail .= "$name is user defined\n";
+    }
+    if( $class->isInternal() ){
+        $detail .= "$name is built-in\n";
+    }
+    if( $class->isInterface() ){
+        $detail .= "$name is user isInterface\n";
+    }
+    if( $class->isAbstract() ){
+        $detail .= "$name is an abstract class\n";
+    }
+    if( $class->isFinal() ){
+        $detail .= "$name is a final class(\n";
+    }
+    if( $class->isInstantiable() ){
+        $detail .= "$name can be instantiated\n";
+    }else{
+        $detail .= "$name can not be instantiated\n";
+    }
+    return $detail;
+}
+
+$my_class = new ReflectionClass( 'Myclass' );
+print classData($my_class);
 ```
