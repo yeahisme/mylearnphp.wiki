@@ -40,3 +40,6 @@ call_user_func(array($classname, 'say_hello'),"xiaoming");
 #### [call_user_func_array](http://php.net/manual/zh/function.call-user-func-array.php)
 call_user_func_array — 调用回调函数，并把一个数组参数作为回调函数的参数
 
+#### [create_function](http://php.net/manual/zh/function.create-function.php)
+create_function — Create an anonymous (lambda-style) function
+
