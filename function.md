@@ -24,6 +24,19 @@ is_callable — 检测参数是否为合法的可调用结构
 #### [call_user_func](http://php.net/manual/zh/function.call-user-func.php)
 call_user_func — 把第一个参数作为回调函数调用
 
+```php
+class myclass {
+    static function say_hello($a)
+    {
+        echo "Hello!\n{$a}";
+    }
+}
+
+$classname = "myclass";
+
+call_user_func(array($classname, 'say_hello'),"xiaoming");
+```
+
 #### [call_user_func_array](http://php.net/manual/zh/function.call-user-func-array.php)
 call_user_func_array — 调用回调函数，并把一个数组参数作为回调函数的参数
 
