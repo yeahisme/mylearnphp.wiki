@@ -23,7 +23,10 @@ $my_class = new ReflectionClass( 'Myclass' );
 Reflection::export( $my_class );
 
 //结果
-tants [1] {
+Class [ <user> class Myclass extends A ] {
+  @@ E:\www\learn\1.php 3-20
+
+  - Constants [1] {
     Constant [ string BRAND ] { Nokia }
   }
 
@@ -45,5 +48,9 @@ tants [1] {
 
   - Methods [1] {
     Method [ <user, ctor> public method myclass ] {
+      @@ E:\www\learn\1.php 14 - 19
+    }
+  }
+}
 
 ```
