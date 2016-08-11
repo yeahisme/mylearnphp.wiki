@@ -43,3 +43,78 @@ call_user_func_array — 调用回调函数，并把一个数组参数作为回�
 #### [create_function](http://php.net/manual/zh/function.create-function.php)
 create_function — Create an anonymous (lambda-style) function
 
+#### 回调、匿名函数和闭包
+```php
+class Product{
+    public $name;
+    public $price;
+    function __construct( $name, $price )
+    {
+        $this->name = $name;
+        $this->price = $price;
+    }
+}
+
+class ProcessSale{
+    private $callbacks;
+
+    function registerCallback( $callback ){
+        if( ! is_callable($callback) ){
+            throw new Exception( "callback not callable" );
+        }
+        $this->callbacks[] = $callback;
+    }
+
+    function sale( $product ){
+        print "{$product->name}: processing \n";
+        foreach ( $this->callbacks as $callback ){
+            call_user_func( $callback, $product );
+        }
+    }
+}
+
+//[例1]
+/*$logger = function ($product){
+    print "  logging({$product->name}, {$product->price})\n";
+};
+$processor = new ProcessSale();
+$processor->registerCallback( $logger );
+$processor->sale( new Product( "shoes", 6 ) );
+$processor->sale( new Product( "coffee", 6 ) );*/
+
+//[例2]
+/*class Mailer{
+    function doMail( $product ){
+        print "  logging({$product->name}, {$product->price})\n";
+    }
+}
+
+$processor = new ProcessSale();
+$processor->registerCallback( array( new Mailer(), "doMail" ) );
+
+$processor->sale( new Product( "shoes", 6 ) );
+$processor->sale( new Product( "coffee", 6 ));*/
+
+//[例3]
+class Totalizer{
+    static function warnAmount( $amt ){
+        $count = 0;
+        return function ( $product ) use ( $amt, &$count){
+            $count++;
+            print " count: $count\n";
+            if( $count > $amt ){
+                print " count outran (max: {$amt})";
+            }
+        };
+    }
+}
+$processor = new ProcessSale();
+$processor->registerCallback( Totalizer::warnAmount(4) );
+
+$processor->sale( new Product( "shoes", 6 ) );
+$processor->sale( new Product( "coffee", 6 ));
+$processor->sale( new Product( "hat", 6 ));
+$processor->sale( new Product( "pants", 6 ));
+$processor->sale( new Product( "keyboard", 6 ));
+```
+
