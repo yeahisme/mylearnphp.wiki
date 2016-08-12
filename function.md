@@ -43,6 +43,38 @@ call_user_func_array — 调用回调函数，并把一个数组参数作为回�
 #### [create_function](http://php.net/manual/zh/function.create-function.php)
 create_function — Create an anonymous (lambda-style) function
 
+#### [array_map](http://php.net/manual/zh/function.array-map.php)
+将回调函数作用到给定数组的单元上
+```php
+function cube($n)
+{
+    return($n * $n * $n);
+}
+
+$a = array(1, 2, 3, 4, 5);
+$b = array_map("cube", $a);
+print_r($b);
+
+function show_Spanish($n, $m)
+{
+    return("The number $n is called $m in Spanish");
+}
+
+function map_Spanish($n, $m)
+{
+    return(array($n => $m));
+}
+
+$a = array(1, 2, 3, 4, 5);
+$b = array("uno", "dos", "tres", "cuatro", "cinco");
+
+$c = array_map("show_Spanish", $a, $b);
+print_r($c);
+
+$d = array_map("map_Spanish", $a , $b);
+print_r($d);
+```
+
 #### 回调、匿名函数和闭包
 ```php
 class Product{
