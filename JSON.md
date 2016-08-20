@@ -64,3 +64,43 @@ $json = json_encode($account);
 }
 ?>
 ```
+
+反序列化JSON
+
+```php
+class Account {
+    public $firstName;
+    public $lastName;
+    public $phone;
+    public $gender;
+    public $addresses;
+    public $famous;
+
+    public function loadFromJSON($json)
+    {
+        $object = json_decode($json);
+        foreach ($object AS $name => $value)
+        {
+            $this->{$name} = $value;
+        }
+    }
+}
+
+$json = json_encode($account);
+
+$deserializedAccount = new Account();
+$deserializedAccount->loadFromJSON($json);
+
+echo $deserializedAccount->firstName . " " . $deserializedAccount->lastName;
+```
+
+请求JSON
+
+```php
+$url = "http://localhost:5984/accounts/3636fa3c716f9dd4f7407bd6f700076c";
+$json = file_get_contents($url);
+$deserializedAccount = new Account();
+$deserializedAccount->loadFromJSON($json);
+
+echo $deserializedAccount->firstName . " " . $deserializedAccount->lastName;
+```
